@@ -1,5 +1,6 @@
 ---
 title: "Robot Arm Machine Tending with Diffusion Policy 1"
+series: "Robot Arm with Diffusion Policy"
 popular: true
 featured: true
 tagline: "Learning a wirebonding magazine-loading task in simulation"

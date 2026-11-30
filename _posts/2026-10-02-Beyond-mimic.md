@@ -1,5 +1,6 @@
 ---
 title: "Unitree G1 Takes on a TikTok Dance Challenge"
+series: "Humanoid Motion Tracking"
 popular: true
 tagline: "Motion tracking from human dance videos to a simulated humanoid"
 excerpt: "Teaching a Unitree G1 humanoid a TikTok dance challenge with BeyondMimic"

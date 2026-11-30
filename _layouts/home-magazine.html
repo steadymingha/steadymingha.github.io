@@ -82,24 +82,6 @@ layout: default
 
       {% include paginator.html %}
 
-      {% assign series_groups = site.posts | where_exp: "p", "p.series" | group_by: "series" %}
-      {% if series_groups.size > 0 %}
-      <section class="mag__series-wrap">
-        <h2 class="mag__box-title">아티클 시리즈</h2>
-        <div class="mag__series-grid">
-          {% for s in series_groups %}
-          {% assign series_page = site.pages | where: "series", s.name | first %}
-          {% assign first = s.items | last %}
-          {% assign cover = s.items | where_exp: "p", "p.header.teaser" | last %}
-          <a class="mag__series" href="{% if series_page %}{{ series_page.url | relative_url }}{% else %}{{ first.url | relative_url }}{% endif %}">
-            {% if cover %}<span class="mag__series-img" style="background-image: url('{{ cover.header.teaser | relative_url }}');" aria-hidden="true"></span>{% endif %}
-            <strong class="mag__series-name">{{ s.name }}</strong>
-            <span class="mag__series-count">아티클 {{ s.size }}개</span>
-          </a>
-          {% endfor %}
-        </div>
-      </section>
-      {% endif %}
     </section>
 
     <aside class="mag__side">
@@ -114,5 +96,26 @@ layout: default
       {% endif %}
     </aside>
   </div>
+
+  {% comment %} One card per series page (_pages/series-*.md), in its `order`. {% endcomment %}
+  {% assign series_pages = site.pages | where_exp: "p", "p.series" | sort: "order" %}
+  {% if series_pages.size > 0 %}
+  <section class="mag__series-wrap" aria-label="아티클 시리즈">
+    <h2 class="mag__section-title">아티클 시리즈</h2>
+    <div class="mag__series-grid">
+      {% for series_page in series_pages %}
+      {% assign items = site.posts | where: "series", series_page.series %}
+      {% if items.size == 0 %}{% continue %}{% endif %}
+      {% assign cover = items | where_exp: "p", "p.header.teaser" | last %}
+      <a class="mag__series" href="{{ series_page.url | relative_url }}">
+        <span class="mag__series-img" aria-hidden="true"{% if cover %} style="background-image: url('{{ cover.header.teaser | relative_url }}');{% if series_page.cover_position %} background-position: {{ series_page.cover_position }};{% endif %}"{% endif %}></span>
+        <strong class="mag__series-name">{{ series_page.series }}</strong>
+        {% if series_page.description %}<span class="mag__series-desc">{{ series_page.description }}</span>{% endif %}
+        <span class="mag__series-count">아티클 {{ items.size }}개</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
 </div>
