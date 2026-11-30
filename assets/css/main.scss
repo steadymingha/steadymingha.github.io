@@ -5,6 +5,11 @@ search: false
 
 @charset "utf-8";
 
+// Root font size fixed at 16px (theme grows it to 22px on wide screens); matches toss.tech
+$doc-font-size-medium: 16px;
+$doc-font-size-large: 16px;
+$doc-font-size-x-large: 16px;
+
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
 
@@ -22,16 +27,37 @@ search: false
 .masthead {
   border-bottom: none;
 
+  // 홈(.mag)과 같은 폭·여백으로 맞춤
+  .masthead__inner-wrap {
+    max-width: 1064px;
+    padding: 1em 20px;
+  }
+
+  // 마지막 메뉴 오른쪽 끝을 본문 끝에 맞춤 (테마가 링크마다 margin-right 1rem)
+  .visible-links li:last-child a {
+    margin-right: 0;
+  }
+
   .site-title {
     font-weight: 900;
     font-size: 1.5em;
     letter-spacing: -0.02em;
   }
+
+  .site-subtitle {
+    display: inline;
+    margin-left: 0.4em;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #9b98aa;
+  }
 }
 
 // 페이지 제목 크기 조절
 .page__title {
-  font-size: 2em; // 기본보다 작게 (기본값은 약 2em)
+  font-size: 40px; // toss.tech 글 제목은 48px
+  line-height: 1.3;
 }
 
 // .archive__item-teaser {
@@ -48,18 +74,18 @@ search: false
 
 // 포스트 본문 글씨 크기
 .page__content {
-  font-size: 0.9em;  // 기본보다 작게 (1em = 기본, 0.8em = 더 작게)
+  font-size: 17px;  // toss.tech 본문 17px
 
   p, li, td {
     font-size: 1em;  // 문단, 리스트, 테이블
   }
 
   h2 {
-    font-size: 1.4em;
+    font-size: 30px;
   }
 
   h3 {
-    font-size: 1.2em;
+    font-size: 24px;
   }
 
   // 이미지 캡션(이미지 다음 줄의 <i>...</i>)
@@ -94,7 +120,7 @@ search: false
 // Custom paragraph spacing
 .page__content p {
   margin-bottom: 30px !important;
-  line-height: 1.8;
+  line-height: 1.7;
 }
 
 // Hide date label in post meta
@@ -208,38 +234,53 @@ search: false
    ========================================================================== */
 
 .mag {
-  max-width: 1100px;
+  max-width: 1064px; // toss.tech: 1024px content + 20px side padding
   margin: 0 auto;
-  padding: 0 1em;
-}
-
-.mag__kicker {
-  margin: 2.2em 0 1.6em;
-
-  .mag__kicker-text {
-    display: block;
-    font-size: 3em;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    color: #211e33;
-  }
-
-  .mag__kicker-bar {
-    display: block;
-    width: 150px;
-    height: 10px;
-    margin-top: 6px;
-    background: #fde9e1;
-  }
+  padding: 0 20px;
 }
 
 /* Hero */
+/* Hero slider: recent 3 posts, CSS scroll-snap + prev/next buttons */
+.mag__slider {
+  margin: 2.5em 0 3.5em;
+}
+
+.mag__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
 .mag__hero {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
   display: flex;
   align-items: center;
   gap: 3em;
-  margin-bottom: 3.5em;
+}
+
+.mag__slider-nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 1.2em;
+}
+
+.mag__slider-btn {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: #f2f1ed;
+  color: #6b6880;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover { background: #e6e4de; }
 }
 
 .mag__hero-text {
@@ -256,15 +297,15 @@ search: false
 
 .mag__cat {
   color: #e8470f;
-  font-weight: 500;
-  font-size: 0.85em;
+  font-weight: 600;
+  font-size: 13px;
   margin: 0 0 0.4em;
 }
 
 .mag__hero-title {
   margin: 0 0 0.5em;
-  font-size: 1.9em;
-  font-weight: 900;
+  font-size: 36px;
+  font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.01em;
 
@@ -274,35 +315,19 @@ search: false
 
     &:hover { color: #e8470f; }
   }
+
+  // toss처럼 2줄에서 말줄임
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .mag__hero-excerpt {
   margin: 0 0 1.2em;
-  font-size: 0.95em;
-  line-height: 1.7;
+  font-size: 17px;
+  line-height: 1.6;
   color: #6b6880;
-}
-
-.mag__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  background: #e8470f;
-  color: #ffffff !important;
-  font-weight: 700;
-  text-decoration: none !important;
-  transition: background 0.15s ease;
-
-  &:hover { background: #c93a09; }
-
-  &.mag__btn--sm {
-    width: 30px;
-    height: 30px;
-    font-size: 0.8em;
-  }
 }
 
 .mag__hero-img {
@@ -326,8 +351,8 @@ search: false
 
 .mag__section-title {
   margin: 0;
-  font-size: 1.7em;
-  font-weight: 900;
+  font-size: 32px;
+  font-weight: 700;
   letter-spacing: -0.02em;
   border-bottom: none;
 }
@@ -344,9 +369,11 @@ search: false
   border: 1px solid #eceae4;
   background: #ffffff;
   color: #6b6880;
-  font-size: 0.8em;
+  font-size: 15px;
   text-decoration: none !important;
   transition: border-color 0.15s ease, color 0.15s ease;
+
+  &:visited { color: #6b6880; } // theme colors visited links orange
 
   &:hover {
     border-color: #e8470f;
@@ -361,54 +388,128 @@ search: false
   }
 }
 
-/* Card grid */
-.mag__grid {
+/* Body: article list (+ series below) | popular on the right */
+.mag__body {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 56px;
+  align-items: start;
   margin-bottom: 3.5em;
 }
 
-.mag__card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid #eceae4;
-  border-radius: 10px;
-  background: #ffffff;
-  overflow: hidden;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
-
-  &:hover {
-    box-shadow: 0 6px 20px rgba(33, 30, 51, 0.08);
-    transform: translateY(-2px);
-  }
-}
-
-.mag__card-img {
-  display: block;
-  aspect-ratio: 5 / 2;
-  background-color: #e5dde9;
-  background-size: cover;
-  background-position: center;
-
-  &.mag__card-img--empty {
-    background-image: linear-gradient(135deg, #e9e1d5, #dde5ed);
-  }
-}
-
-.mag__card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4em;
-  padding: 1em 1.3em 1.1em;
-  flex: 1;
-}
-
-.mag__card-title {
+.mag__list {
   margin: 0;
-  font-size: 1.05em;
+  padding: 0;
+  list-style: none;
+}
+
+.mag__item {
+  margin: 0;
+  border-bottom: 1px solid #eceae4;
+}
+
+.mag__item-link {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 1.6em 0;
+  color: inherit;
+  text-decoration: none !important;
+
+  &:hover .mag__item-title { color: #e8470f; }
+}
+
+.mag__item-text {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.mag__item-title {
+  margin: 0 0 0.4em;
+  font-size: 20px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.45;
+  color: #211e33;
+  transition: color 0.15s ease;
+}
+
+.mag__item-excerpt {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #6b6880;
+}
+
+.mag__item-meta {
+  margin: 0 0 0.4em;
+  font-size: 13px;
+  color: #9b98aa;
+
+  .mag__cat { margin: 0; font-size: 1em; }
+}
+
+
+
+/* Right: popular */
+.mag__side {
+  position: sticky;
+  top: 2em;
+  padding: 28px 24px;
+  border-radius: 24px;
+  background: #f2f1ed;
+}
+
+/* Below the list: series */
+.mag__series-wrap {
+  clear: both; // theme .pagination is float:left; width:100%
+  margin-top: 3em;
+  padding-top: 2.4em;
+  border-top: 1px solid #eceae4;
+}
+
+.mag__series-wrap .mag__box-title {
+  font-size: 32px;
+  color: #211e33;
+  margin-bottom: 0.8em;
+}
+
+.mag__series-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.mag__box-title {
+  color: #6b6880;
+  margin: 0 0 0.8em;
+  font-size: 17px;
+  font-weight: 700;
+  border-bottom: none;
+}
+
+.mag__popular {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pop;
+
+  li {
+    counter-increment: pop;
+    display: flex;
+    gap: 12px;
+    margin: 0 0 0.9em;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+
+    &:last-child { margin-bottom: 0; }
+
+    &::before {
+      content: counter(pop);
+      font-weight: 900;
+      color: #e8470f;
+    }
+  }
 
   a {
     color: #211e33;
@@ -418,20 +519,31 @@ search: false
   }
 }
 
-.mag__card-excerpt {
-  margin: 0;
-  font-size: 0.85em;
-  line-height: 1.6;
-  color: #6b6880;
+.mag__series {
+  display: block;
+  color: inherit;
+  text-decoration: none !important;
+
+  &:hover .mag__series-name { color: #e8470f; }
 }
 
-.mag__card-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-  padding-top: 0.5em;
-  font-size: 0.78em;
+.mag__series-img {
+  display: block;
+  aspect-ratio: 8 / 3; // teaser images are 1600x600
+  margin-bottom: 0.6em;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+}
+
+.mag__series-name {
+  display: block;
+  font-size: 20px;
+  color: #211e33;
+}
+
+.mag__series-count {
+  font-size: 15px;
   color: #9b98aa;
 }
 
@@ -447,10 +559,118 @@ search: false
     width: 100%;
   }
 
-  .mag__kicker .mag__kicker-text { font-size: 2.2em; }
-  .mag__hero-title { font-size: 1.5em; }
+  .mag__hero-title { font-size: 28px; }
+}
+
+@media (max-width: 900px) {
+  .mag__body { grid-template-columns: 1fr; gap: 2.4em; }
+  .mag__side { position: static; }
 }
 
 @media (max-width: 600px) {
-  .mag__grid { grid-template-columns: 1fr; }
+  .mag__series-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   Series page (toss.tech /series/* style)
+   ========================================================================== */
+
+.series-hero {
+  padding: 56px 0;
+  background: #f2f1ed;
+}
+
+.series-hero__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 300px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.series-hero__img {
+  background-color: #d9e5e1;
+  background-size: cover;
+  background-position: left center; // teaser text sits on the left
+}
+
+.series-hero__text {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 32px;
+  background: #211e33;
+  color: #ffffff;
+}
+
+.series-hero__label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.series-hero__title {
+  margin: 0.3em 0 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.series-hero__desc {
+  margin: auto 0 0.6em;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.series-hero__count {
+  margin: 0;
+  font-size: 16px;
+  color: #9b98aa;
+}
+
+.series-list {
+  margin: 40px 0 80px;
+
+  .mag__item { border-bottom: none; }
+}
+
+.mag__item-img {
+  flex: 0 0 228px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background-color: #e5dde9;
+  background-size: cover;
+  background-position: left center;
+}
+
+@media (max-width: 780px) {
+  .series-hero__inner { grid-template-columns: 1fr; }
+  .series-hero__img { aspect-ratio: 8 / 3; }
+  .mag__item-img { flex-basis: 110px; }
+}
+
+/* Category page (toss.tech /category/* style) */
+.mag--page {
+  margin-top: 3em;
+  margin-bottom: 5em;
+}
+
+.mag__pill-count {
+  margin-left: 0.2em;
+  opacity: 0.6;
+}
+
+/* Plain pages (e.g. About): same 1064px column as the header, no theme sidebar gutter.
+   Opt in with `classes: page--plain` in front matter. */
+.page--plain {
+  #main {
+    max-width: 1064px;
+    padding-inline: 20px;
+  }
+
+  .page {
+    float: none;
+    width: 100%;
+    padding-inline-end: 0;
+  }
 }

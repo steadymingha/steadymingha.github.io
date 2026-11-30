@@ -1,5 +1,6 @@
 ---
 title: "MIT Cheetah 3 Locomotion in Simulation <i>– 2.Gait Scheduler</i>"
+series: "MIT Cheetah 3 Locomotion"
 tagline: "A step-by-step implementation in MuJoCo (Go2)"
 excerpt: "Designing a Hybrid Scheduler for Integrated Periodic Phase-Based and Event-Based Control"
 categories:

@@ -1,0 +1,59 @@
+---
+layout: default
+---
+{% comment %}
+  toss.tech-style category page: one list of all posts, filtered by the URL hash
+  (/categories/#locomotion). Without JS every post shows.
+{% endcomment %}
+<div class="mag mag--page">
+  <div class="mag__section-head">
+    <h1 class="mag__section-title" id="cat-title">전체 아티클</h1>
+    <nav class="mag__pills" aria-label="Categories">
+      <a class="mag__pill" href="#all" data-cat="all">All <span class="mag__pill-count">{{ site.posts.size }}</span></a>
+      {% for category in site.categories %}
+      <a class="mag__pill" href="#{{ category[0] | slugify }}" data-cat="{{ category[0] | slugify }}">{{ category[0] }} <span class="mag__pill-count">{{ category[1].size }}</span></a>
+      {% endfor %}
+    </nav>
+  </div>
+
+  <ul class="mag__list" id="cat-list">
+    {% for post in site.posts %}
+    {% capture cats %}{% for c in post.categories %}{{ c | slugify }} {% endfor %}{% endcapture %}
+    <li class="mag__item" data-cat="{{ cats | strip }}">
+      <a class="mag__item-link" href="{{ post.url | relative_url }}">
+        <div class="mag__item-text">
+          {% if post.categories.first %}<p class="mag__item-meta"><span class="mag__cat">{{ post.categories.first }}</span></p>{% endif %}
+          <h2 class="mag__item-title">{{ post.title }}</h2>
+          {% if post.excerpt %}<p class="mag__item-excerpt">{{ post.excerpt | markdownify | strip_html | truncate: 120 }}</p>{% endif %}
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+
+<script>
+  (function () {
+    var pills = document.querySelectorAll('.mag__pill[data-cat]');
+    var items = document.querySelectorAll('#cat-list .mag__item');
+    var title = document.getElementById('cat-title');
+    function apply() {
+      var cat = decodeURIComponent(location.hash.slice(1));
+      // Unknown/empty hash (e.g. "#top" from the theme's smooth-scroll) means All.
+      var known = Array.prototype.some.call(pills, function (p) { return p.dataset.cat === cat; });
+      if (!known) cat = 'all';
+      var label = '전체 아티클';
+      pills.forEach(function (p) {
+        var on = p.dataset.cat === cat;
+        p.classList.toggle('mag__pill--active', on);
+        if (on && cat !== 'all') label = p.firstChild.textContent.trim();
+      });
+      items.forEach(function (li) {
+        li.hidden = cat !== 'all' && li.dataset.cat.split(' ').indexOf(cat) === -1;
+      });
+      title.textContent = label;
+    }
+    window.addEventListener('hashchange', apply);
+    apply();
+  })();
+</script>

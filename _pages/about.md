@@ -3,8 +3,7 @@ title: "About Me"
 layout: single
 permalink: /about/
 author_profile: false
-header:
-  overlay_image: /assets/images/iss.jpg
+classes: page--plain
 ---
 
 <div style="text-align: center;">

@@ -1,5 +1,6 @@
 ---
 title: "MIT Cheetah 3 Locomotion in Simulation – <i style='font-size: 0.9em;'>1. Leg Contact Detection</i>"
+series: "MIT Cheetah 3 Locomotion"
 tagline: "A step-by-step implementation in MuJoCo (Go2)"
 excerpt: "Probabilistic Contact Detection based on Contact Model Fusion"
 categories:

@@ -1,5 +1,6 @@
 ---
 title: "MIT Cheetah 3 Locomotion in Simulation <i>– 3.Force Control</i>"
+series: "MIT Cheetah 3 Locomotion"
 tagline: "A step-by-step implementation in MuJoCo (Go2)"
 excerpt: "High-slope terrain locomotion for torque-controlled quadruped robots"
 categories:

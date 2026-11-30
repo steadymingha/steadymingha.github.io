@@ -20,7 +20,7 @@ locale                   : "en-US"
 rtl                      : # true, false (default) # turns direction of the page into right to left for RTL languages
 title                    : "Tech Log"
 title_separator          : "-"
-subtitle                 : # site tagline that appears below site title in masthead
+subtitle                 : "For Fun." # shown small and gray next to the logo
 name                     : "Myunghwa Lee"
 description              : "로봇 제어 구현 노트 — locomotion, motion planning, robot learning"
 url                      : "https://steadymingha.github.io/" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
@@ -106,7 +106,8 @@ social:
 
 # Analytics
 analytics:
-  provider               : # false (default), "google", "google-universal", "google-gtag", "custom"
+  provider               : "custom" # false (default), "google", "google-universal", "google-gtag", "custom"
+  goatcounter            : # GoatCounter site code, e.g. "mycode" for mycode.goatcounter.com
   google:
     tracking_id          :
     anonymize_ip         : # true, false (default)

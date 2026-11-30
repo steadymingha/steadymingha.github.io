@@ -1,0 +1,34 @@
+---
+layout: default
+---
+{% comment %} One page per series: _pages/series-*.md with `series:` (name) and `description:`. Posts join by the same `series:` value. {% endcomment %}
+{% assign items = site.posts | where: "series", page.series %}
+{% assign cover = items | where_exp: "p", "p.header.teaser" | last %}
+<div class="series-hero">
+  <div class="mag"><div class="series-hero__inner">
+    <div class="series-hero__img"{% if cover %} style="background-image: url('{{ cover.header.teaser | relative_url }}');"{% endif %} aria-hidden="true"></div>
+    <div class="series-hero__text">
+      <span class="series-hero__label">Series</span>
+      <h1 class="series-hero__title">{{ page.series }}</h1>
+      {% if page.description %}<p class="series-hero__desc">{{ page.description }}</p>{% endif %}
+      <p class="series-hero__count">아티클 {{ items.size }}개</p>
+    </div>
+  </div></div>
+</div>
+
+<div class="mag">
+  <ul class="mag__list series-list">
+    {% for post in items %}
+    <li class="mag__item">
+      <a class="mag__item-link" href="{{ post.url | relative_url }}">
+        <div class="mag__item-text">
+          {% if post.categories.first %}<p class="mag__item-meta"><span class="mag__cat">{{ post.categories.first }}</span></p>{% endif %}
+          <h2 class="mag__item-title">{{ post.title }}</h2>
+          {% if post.excerpt %}<p class="mag__item-excerpt">{{ post.excerpt | markdownify | strip_html | truncate: 120 }}</p>{% endif %}
+        </div>
+        {% if post.header.teaser %}<span class="mag__item-img" style="background-image: url('{{ post.header.teaser | relative_url }}');" aria-hidden="true"></span>{% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

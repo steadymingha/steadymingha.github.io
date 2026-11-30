@@ -2,67 +2,117 @@
 layout: default
 ---
 
-{% assign hero = site.posts.first %}
 <div class="mag">
 
-  <div class="mag__kicker">
-    <span class="mag__kicker-text">For Fun.</span>
-    <span class="mag__kicker-bar" aria-hidden="true"></span>
-  </div>
-
-  <article class="mag__hero">
-    <div class="mag__hero-text">
-      <p class="mag__meta">
-        {% if hero.categories.first %}<span class="mag__cat">{{ hero.categories.first }}</span>{% endif %}
-      </p>
-      <h1 class="mag__hero-title">
-        <a href="{{ hero.url | relative_url }}">{{ hero.title }}</a>
-      </h1>
-      {% if hero.excerpt %}
-      <p class="mag__hero-excerpt">{{ hero.excerpt | markdownify | strip_html | truncate: 160 }}</p>
-      {% endif %}
-      <a class="mag__btn" href="{{ hero.url | relative_url }}" aria-label="Read: {{ hero.title | strip_html }}">&#8594;</a>
-    </div>
-    {% assign hero_img = hero.header.teaser | default: hero.header.image %}
-    {% if hero_img %}
-    <a class="mag__hero-img" href="{{ hero.url | relative_url }}" style="background-image: url('{{ hero_img | relative_url }}');" aria-hidden="true" tabindex="-1"></a>
-    {% endif %}
-  </article>
-
-  <div class="mag__section-head">
-    <h2 class="mag__section-title">Latest Posts</h2>
-    <nav class="mag__pills" aria-label="Categories">
-      <a class="mag__pill mag__pill--active" href="{{ '/year-archive/' | relative_url }}">All</a>
-      {% for category in site.categories %}
-      <a class="mag__pill" href="{{ '/categories/' | relative_url }}#{{ category[0] | slugify }}">{{ category[0] }}</a>
-      {% endfor %}
-    </nav>
-  </div>
-
-  <div class="mag__grid">
-    {% for post in site.posts offset: 1 limit: 8 %}
-    <article class="mag__card">
-      {% if post.header.teaser %}
-      <a class="mag__card-img" href="{{ post.url | relative_url }}" style="background-image: url('{{ post.header.teaser | relative_url }}');" aria-hidden="true" tabindex="-1"></a>
-      {% else %}
-      <a class="mag__card-img mag__card-img--empty" href="{{ post.url | relative_url }}" aria-hidden="true" tabindex="-1"></a>
-      {% endif %}
-      <div class="mag__card-body">
-        {% if post.categories.first %}<p class="mag__cat">{{ post.categories.first }}</p>{% endif %}
-        <h3 class="mag__card-title">
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        </h3>
-        {% if post.excerpt %}
-        <p class="mag__card-excerpt">{{ post.excerpt | markdownify | strip_html | truncate: 90 }}</p>
-        {% endif %}
-        <div class="mag__card-meta">
-          {% assign words = post.content | strip_html | number_of_words %}
-          <span>{{ words | plus: 199 | divided_by: 200 }} min</span>
-          <a class="mag__btn mag__btn--sm" href="{{ post.url | relative_url }}" aria-label="Read: {{ post.title | strip_html }}">&#8594;</a>
+  {% if paginator.page == 1 %}
+  <div class="mag__slider">
+    <div class="mag__track">
+      {% for hero in site.posts limit: 3 %}
+      <article class="mag__hero">
+        <div class="mag__hero-text">
+          <p class="mag__meta">
+            {% if hero.categories.first %}<span class="mag__cat">{{ hero.categories.first }}</span>{% endif %}
+          </p>
+          <h2 class="mag__hero-title">
+            <a href="{{ hero.url | relative_url }}">{{ hero.title }}</a>
+          </h2>
+          {% if hero.excerpt %}
+          <p class="mag__hero-excerpt">{{ hero.excerpt | markdownify | strip_html | truncate: 160 }}</p>
+          {% endif %}
         </div>
+        {% assign hero_img = hero.header.teaser | default: hero.header.image %}
+        {% if hero_img %}
+        <a class="mag__hero-img" href="{{ hero.url | relative_url }}" style="background-image: url('{{ hero_img | relative_url }}');" aria-hidden="true" tabindex="-1"></a>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    <div class="mag__slider-nav">
+      <button type="button" class="mag__slider-btn" data-dir="-1" aria-label="이전 아티클">&#8249;</button>
+      <button type="button" class="mag__slider-btn" data-dir="1" aria-label="다음 아티클">&#8250;</button>
+    </div>
+  </div>
+  <script>
+    // Prev/next scroll the snap track by one slide, wrapping at the ends.
+    document.querySelectorAll('.mag__slider').forEach(function (slider) {
+      var track = slider.querySelector('.mag__track'), target = null, timer;
+      // Remember the slide we're heading to while a smooth scroll is in flight,
+      // so rapid clicks advance from it instead of the half-scrolled position.
+      track.addEventListener('scroll', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { target = null; }, 150);
+      });
+      slider.querySelectorAll('.mag__slider-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var w = track.clientWidth, n = track.children.length;
+          var cur = target !== null ? target : Math.round(track.scrollLeft / w);
+          target = (cur + Number(btn.dataset.dir) + n) % n;
+          track.scrollTo({ left: target * w, behavior: 'smooth' });
+        });
+      });
+    });
+  </script>
+  {% endif %}
+
+  <div class="mag__body">
+    <section class="mag__main">
+      <div class="mag__section-head">
+        <h2 class="mag__section-title">전체 아티클</h2>
+        <nav class="mag__pills" aria-label="Categories">
+          <a class="mag__pill mag__pill--active" href="{{ '/categories/' | relative_url }}">All</a>
+          {% for category in site.categories %}
+          <a class="mag__pill" href="{{ '/categories/' | relative_url }}#{{ category[0] | slugify }}">{{ category[0] }}</a>
+          {% endfor %}
+        </nav>
       </div>
-    </article>
-    {% endfor %}
+
+      <ul class="mag__list">
+        {% for post in paginator.posts %}
+        <li class="mag__item">
+          <a class="mag__item-link" href="{{ post.url | relative_url }}">
+            <div class="mag__item-text">
+              {% if post.categories.first %}<p class="mag__item-meta"><span class="mag__cat">{{ post.categories.first }}</span></p>{% endif %}
+              <h3 class="mag__item-title">{{ post.title }}</h3>
+              {% if post.excerpt %}<p class="mag__item-excerpt">{{ post.excerpt | markdownify | strip_html | truncate: 120 }}</p>{% endif %}
+            </div>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+
+      {% include paginator.html %}
+
+      {% assign series_groups = site.posts | where_exp: "p", "p.series" | group_by: "series" %}
+      {% if series_groups.size > 0 %}
+      <section class="mag__series-wrap">
+        <h2 class="mag__box-title">아티클 시리즈</h2>
+        <div class="mag__series-grid">
+          {% for s in series_groups %}
+          {% assign series_page = site.pages | where: "series", s.name | first %}
+          {% assign first = s.items | last %}
+          {% assign cover = s.items | where_exp: "p", "p.header.teaser" | last %}
+          <a class="mag__series" href="{% if series_page %}{{ series_page.url | relative_url }}{% else %}{{ first.url | relative_url }}{% endif %}">
+            {% if cover %}<span class="mag__series-img" style="background-image: url('{{ cover.header.teaser | relative_url }}');" aria-hidden="true"></span>{% endif %}
+            <strong class="mag__series-name">{{ s.name }}</strong>
+            <span class="mag__series-count">아티클 {{ s.size }}개</span>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+    </section>
+
+    <aside class="mag__side">
+      {% assign popular = site.posts | where: "popular", true %}
+      {% if popular.size > 0 %}
+      <h2 class="mag__box-title">인기 있는 글</h2>
+      <ol class="mag__popular">
+        {% for post in popular limit: 3 %}
+        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+    </aside>
   </div>
 
 </div>
