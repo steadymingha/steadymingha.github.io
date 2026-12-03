@@ -13,7 +13,8 @@ layout: default
           <p class="mag__meta">
             {% if hero.categories.first %}<span class="mag__cat">{{ hero.categories.first }}</span>{% endif %}
           </p>
-          <h2 class="mag__hero-title">
+          {% assign hero_title_len = hero.title | strip_html | size %}
+          <h2 class="mag__hero-title{% if hero_title_len > 60 %} mag__hero-title--long{% endif %}">
             <a href="{{ hero.url | relative_url }}">{{ hero.title }}</a>
           </h2>
           {% if hero.excerpt %}

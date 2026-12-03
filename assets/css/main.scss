@@ -323,6 +323,12 @@ $doc-font-size-x-large: 16px;
   overflow: hidden;
 }
 
+// 60자 넘는 제목은 줄여서 3줄까지 보여줌
+.mag__hero-title--long {
+  font-size: 28px;
+  -webkit-line-clamp: 3;
+}
+
 .mag__hero-excerpt {
   margin: 0 0 1.2em;
   font-size: 17px;
@@ -577,6 +583,7 @@ $doc-font-size-x-large: 16px;
   }
 
   .mag__hero-title { font-size: 28px; }
+  .mag__hero-title--long { font-size: 22px; }
 }
 
 @media (max-width: 900px) {
