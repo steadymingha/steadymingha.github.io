@@ -1,5 +1,5 @@
 ---
-title: "Robot Arm Machine Tending with Diffusion Policy 1"
+title: "Robot Arm Machine Tending with Diffusion Policy"
 series: "Robot Arm with Diffusion Policy"
 popular: true
 featured: true
