@@ -107,7 +107,7 @@ social:
 # Analytics
 analytics:
   provider               : "custom" # false (default), "google", "google-universal", "google-gtag", "custom"
-  goatcounter            : # GoatCounter site code, e.g. "mycode" for mycode.goatcounter.com
+  goatcounter            : "steadymingha" # GoatCounter site code, e.g. "mycode" for mycode.goatcounter.com
   google:
     tracking_id          :
     anonymize_ip         : # true, false (default)
