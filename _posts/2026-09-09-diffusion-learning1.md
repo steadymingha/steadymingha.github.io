@@ -1,7 +1,7 @@
 ---
 title: "Robot Arm Machine Tending with Diffusion Policy"
 series: "Robot Arm with Diffusion Policy"
-popular: true
+popular: 3
 featured: true
 tagline: "Learning a wirebonding magazine-loading task in simulation"
 excerpt: "CBiRRT expert demonstrations and dataset construction for a robot-arm pick-and-place task"

@@ -86,7 +86,7 @@ layout: default
     </section>
 
     <aside class="mag__side">
-      {% assign popular = site.posts | where: "popular", true %}
+      {% assign popular = site.posts | where_exp: "p", "p.popular" | sort: "popular" %}
       {% if popular.size > 0 %}
       <h2 class="mag__box-title">인기 있는 글</h2>
       <ol class="mag__popular">
