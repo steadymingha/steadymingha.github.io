@@ -1,5 +1,6 @@
 ---
 title: "[논문 리뷰] Imitating and Finetuning Model Predictive Control for Robust and Symmetric Quadrupedal Locomotion"
+hero: 1
 excerpt: "Combining MPC and RL for robust, symmetric quadrupedal locomotion"
 categories:
   - Locomotion

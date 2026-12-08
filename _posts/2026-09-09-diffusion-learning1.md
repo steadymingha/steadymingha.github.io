@@ -1,5 +1,6 @@
 ---
 title: "Robot Arm Machine Tending with Diffusion Policy"
+hero: 3
 series: "Robot Arm with Diffusion Policy"
 popular: 3
 featured: true
